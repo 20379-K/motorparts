@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Moto Parts — อะไหล่มอเตอร์ไซค์คุณภาพ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" onclick="showPage('home')">
+        <span class="logo-icon">⚙</span>
+        <span class="logo-text">Universal<br><strong>Moto Parts</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active" onclick="showPage('home'); setActive(this)">หน้าแรก</a>
+        <a href="#" class="nav-link" onclick="showPage('products'); setActive(this)">สินค้า</a>
+        <a href="#" class="nav-link" onclick="showPage('cart'); setActive(this)">ตะกร้าสินค้า</a>
+        <a href="#" class="nav-link" onclick="showPage('checkout'); setActive(this)">ชำระเงิน</a>
+        <a href="#contact" class="nav-link" onclick="showPage('home'); setActive(this); setTimeout(()=>scrollToContact(),300)">ติดต่อเรา</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="showPage('cart'); setActive(document.querySelectorAll('.nav-link')[2])">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เปิดเมนู">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== PAGE: HOME ========== -->
+  <main id="page-home" class="page active">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-gear hero-gear--1">⚙</div>
+        <div class="hero-gear hero-gear--2">⚙</div>
+        <div class="hero-gear hero-gear--3">⚙</div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Universal Moto Parts</span>
+        <h1 class="hero-title">อะไหล่มอเตอร์ไซค์คุณภาพ<br><em>สำหรับทุกการขับขี่</em></h1>
+        <p class="hero-sub">อะไหล่แท้และอะไหล่แต่งสำหรับ Honda, Yamaha, Kawasaki, Suzuki และ GPX<br>รับประกันคุณภาพ จัดส่งทั่วประเทศ</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary btn--lg" onclick="showPage('products'); setActive(document.querySelectorAll('.nav-link')[1])">เลือกซื้อสินค้า</button>
+          <button class="btn btn--outline btn--lg" onclick="document.getElementById('promotions').scrollIntoView({behavior:'smooth'})">ดูโปรโมชั่น</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>สินค้าแท้คุณภาพสูง</h3>
+            <p>คัดสรรอะไหล่แท้จากผู้ผลิตชั้นนำ รับประกันทุกชิ้น</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>จัดส่งทั่วประเทศ</h3>
+            <p>บริการส่งด่วนถึงบ้าน ครอบคลุมทุกจังหวัดทั่วไทย</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡</div>
+            <h3>รับประกันสินค้า</h3>
+            <p>รับประกันความพึงพอใจ เปลี่ยนคืนได้ภายใน 30 วัน</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📞</div>
+            <h3>บริการลูกค้า 24 ชั่วโมง</h3>
+            <p>ทีมผู้เชี่ยวชาญพร้อมให้คำปรึกษาตลอด 24 ชั่วโมง</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOTIONS SECTION -->
+    <section class="promotions" id="promotions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ข้อเสนอพิเศษ</span>
+          <h2 class="section-title">โปรโมชั่นสุดคุ้ม</h2>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-card promo-card--hot">
+            <div class="promo-badge">HOT</div>
+            <div class="promo-icon">🔥</div>
+            <h3>ลดสูงสุด 30%</h3>
+            <p>อะไหล่เครื่องยนต์และระบบเบรกคัดพิเศษ ลดแรงทุกชิ้น</p>
+            <button class="btn btn--primary" onclick="showPage('products'); setActive(document.querySelectorAll('.nav-link')[1])">ช้อปเลย</button>
+          </div>
+          <div class="promo-card promo-card--free">
+            <div class="promo-badge">FREE</div>
+            <div class="promo-icon">📦</div>
+            <h3>ส่งฟรีทุกออเดอร์</h3>
+            <p>เมื่อซื้อครบ 2,000 บาทขึ้นไป จัดส่งฟรีทั่วประเทศ</p>
+            <button class="btn btn--primary" onclick="showPage('products'); setActive(document.querySelectorAll('.nav-link')[1])">ดูสินค้า</button>
+          </div>
+          <div class="promo-card promo-card--new">
+            <div class="promo-badge">NEW</div>
+            <div class="promo-icon">🎁</div>
+            <h3>ส่วนลดสมาชิกใหม่</h3>
+            <p>สมัครสมาชิกวันนี้รับส่วนลด 15% สำหรับการสั่งซื้อครั้งแรก</p>
+            <button class="btn btn--primary">สมัครเลย</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST SELLER SECTION -->
+    <section class="bestseller">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">สินค้ายอดนิยม</span>
+          <h2 class="section-title">Best Sellers</h2>
+        </div>
+        <div class="products-grid" id="bestsellerGrid"></div>
+        <div class="section-footer">
+          <button class="btn btn--outline btn--lg" onclick="showPage('products'); setActive(document.querySelectorAll('.nav-link')[1])">ดูสินค้าทั้งหมด →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ติดต่อเรา</span>
+          <h2 class="section-title">พร้อมให้บริการ</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <div>
+                <strong>โทรศัพท์</strong>
+                <p>062-345-6789</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <strong>Email</strong>
+                <p>info@universalmotoparts.th</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <div>
+                <strong>Facebook</strong>
+                <p>Universal Moto Parts Thailand</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📱</span>
+              <div>
+                <strong>Line Official</strong>
+                <p>@universalmotoparts</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-map">
+            <div class="map-placeholder">
+              <span class="map-icon">📍</span>
+              <p>123/45 ถนนพระราม 2 แขวงบางมด<br>เขตจอมทอง กรุงเทพมหานคร 10150</p>
+              <small>Google Maps Placeholder</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PAGE: PRODUCTS ========== -->
+  <main id="page-products" class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>สินค้าทั้งหมด</h1>
+        <p>อะไหล่คุณภาพสำหรับมอเตอร์ไซค์ทุกยี่ห้อ</p>
+      </div>
+    </div>
+    <div class="container products-container">
+      <!-- Search + Filter -->
+      <div class="product-controls">
+        <div class="search-wrap">
+          <span class="search-icon-inner">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาสินค้า..." oninput="searchProducts()" />
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" onclick="filterProducts('all', this)">ทั้งหมด</button>
+          <button class="filter-tab" onclick="filterProducts('engine', this)">เครื่องยนต์</button>
+          <button class="filter-tab" onclick="filterProducts('brake', this)">ระบบเบรก</button>
+          <button class="filter-tab" onclick="filterProducts('electrical', this)">ระบบไฟ</button>
+          <button class="filter-tab" onclick="filterProducts('suspension', this)">ช่วงล่าง</button>
+          <button class="filter-tab" onclick="filterProducts('accessory', this)">อุปกรณ์ตกแต่ง</button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <p class="no-results" id="noResults" style="display:none">ไม่พบสินค้าที่ค้นหา</p>
+    </div>
+  </main>
+
+  <!-- ========== PAGE: PRODUCT DETAIL ========== -->
+  <main id="page-detail" class="page">
+    <div class="container">
+      <button class="btn btn--ghost back-btn" onclick="showPage('products')">← กลับหน้าสินค้า</button>
+      <div class="detail-layout" id="productDetailContent"></div>
+    </div>
+  </main>
+
+  <!-- ========== PAGE: CART ========== -->
+  <main id="page-cart" class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>ตะกร้าสินค้า</h1>
+      </div>
+    </div>
+    <div class="container cart-container">
+      <div id="cartContent"></div>
+    </div>
+  </main>
+
+  <!-- ========== PAGE: CHECKOUT ========== -->
+  <main id="page-checkout" class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>ชำระเงิน</h1>
+      </div>
+    </div>
+    <div class="container checkout-container">
+      <div class="checkout-layout">
+        <!-- Form -->
+        <div class="checkout-form-wrap">
+          <h2>ข้อมูลการจัดส่ง</h2>
+          <div class="form-group">
+            <label for="fullname">ชื่อ-นามสกุล *</label>
+            <input type="text" id="fullname" class="form-input" placeholder="กรอกชื่อ-นามสกุล" />
+          </div>
+          <div class="form-group">
+            <label for="phone">เบอร์โทรศัพท์ *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="0XX-XXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" class="form-input" placeholder="example@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="address">ที่อยู่จัดส่ง *</label>
+            <textarea id="address" class="form-input form-textarea" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+          </div>
+          <div class="form-group">
+            <label>วิธีชำระเงิน</label>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="transfer" checked /> โอนเงินธนาคาร
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod" /> เก็บเงินปลายทาง
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="qr" /> QR Code
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h2>สรุปคำสั่งซื้อ</h2>
+          <div id="checkoutItems"></div>
+          <div class="order-totals" id="orderTotals"></div>
+          <button class="btn btn--primary btn--lg btn--full" onclick="checkout()">✓ ยืนยันการสั่งซื้อ</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== SUCCESS MODAL ========== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h2>สั่งซื้อสำเร็จ!</h2>
+      <p>ขอบคุณที่ไว้วางใจ Universal Moto Parts<br>เราจะจัดส่งสินค้าให้ท่านภายใน 1-3 วันทำการ</p>
+      <div class="modal-order-id" id="modalOrderId"></div>
+      <button class="btn btn--primary btn--lg" onclick="closeModal()">กลับหน้าแรก</button>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-icon">⚙</span>
+        <span class="logo-text">Universal<br><strong>Moto Parts</strong></span>
+        <p>ร้านอะไหล่มอเตอร์ไซค์สากล จำหน่ายอะไหล่แท้และอะไหล่แต่งสำหรับรถมอเตอร์ไซค์ทุกยี่ห้อ</p>
+      </div>
+      <div class="footer-links">
+        <h4>เมนู</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">หน้าแรก</a></li>
+          <li><a href="#" onclick="showPage('products')">สินค้า</a></li>
+          <li><a href="#" onclick="showPage('cart')">ตะกร้าสินค้า</a></li>
+          <li><a href="#" onclick="showPage('checkout')">ชำระเงิน</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>หมวดหมู่</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('products'); filterProducts('engine', null)">เครื่องยนต์</a></li>
+          <li><a href="#" onclick="showPage('products'); filterProducts('brake', null)">ระบบเบรก</a></li>
+          <li><a href="#" onclick="showPage('products'); filterProducts('electrical', null)">ระบบไฟ</a></li>
+          <li><a href="#" onclick="showPage('products'); filterProducts('suspension', null)">ช่วงล่าง</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>ติดต่อ</h4>
+        <p>📞 062-345-6789</p>
+        <p>📧 info@universalmotoparts.th</p>
+        <p>💬 Universal Moto Parts Thailand</p>
+        <p>📱 @universalmotoparts</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Universal Moto Parts. สงวนลิขสิทธิ์ทุกประการ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
